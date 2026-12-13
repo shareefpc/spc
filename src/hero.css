@@ -1,0 +1,218 @@
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  padding-block: clamp(24px, 3vw, 50px) clamp(22px, 2.6vw, 44px);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-block: 26px;
+  animation: hero-enter .64s ease-out both;
+}
+
+.hero-greeting, .hero-role {
+  font-size: clamp(.73rem, .86vw, .83rem);
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.hero-greeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+.hero-greeting::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-role {
+  margin: 0 0 13px;
+  color: var(--muted);
+  letter-spacing: .09em;
+  font-size: clamp(.68rem, .81vw, .79rem);
+}
+
+.portfolio-hero h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.85rem, 4.95vw, 4.65rem);
+  font-weight: 635;
+  letter-spacing: -.047em;
+  line-height: 1.08;
+}
+
+.portfolio-hero h1 span { display: block; }
+
+.hero-intro {
+  max-width: 51ch;
+  margin-top: clamp(18px, 1.7vw, 25px);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.16vw, 1.09rem);
+  line-height: 1.7;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+.hero-actions .button { transition: transform .18s, border-color .18s, box-shadow .18s, background-color .18s; }
+.hero-actions .button:hover { transform: translateY(-2px); }
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 23px;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-socials a {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--secondary);
+  color: #d0d0d8;
+  transition: color .18s, box-shadow .18s, border-color .18s, transform .18s;
+}
+
+.hero-socials a:hover, .hero-socials a:focus-visible {
+  color: var(--text);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 13px rgb(124 58 237 / .22);
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: clamp(414px, 39.25vw, 545px);
+  animation: portrait-enter .7s ease-out both;
+}
+
+.portrait-dots, .floating-tools {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.portrait-dots::before, .portrait-dots::after {
+  content: "";
+  position: absolute;
+  background-image: radial-gradient(circle, rgb(174 133 249 / .46) 1.1px, transparent 1.5px);
+  background-size: 11px 11px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 69%);
+}
+
+.portrait-dots::before { inset: 4% 0 auto auto; width: 32%; height: 35%; }
+.portrait-dots::after { inset: 40% auto auto 0; width: 22%; height: 29%; opacity: .59; }
+
+.portrait-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(74%, 400px);
+}
+
+.portrait-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 52% 53% at 52% 52%,
+    #944bdd 0%, rgb(128 61 202 / .87) 39%,
+    rgb(93 44 151 / .58) 65%, rgb(60 31 100 / .25) 84%, transparent 100%);
+  mask-image: linear-gradient(black 78%, transparent 100%);
+}
+.hero-portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, black 83%, rgb(0 0 0 / .78) 90%, transparent 100%);
+}
+
+.floating-tools { list-style: none; }
+.floating-tool {
+  --float-time: 5.2s;
+  --float-delay: -1s;
+  --float-side: 5px;
+  --float-rise: -16px;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: clamp(39px, 3.4vw, 46px);
+  height: clamp(39px, 3.4vw, 46px);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+  border-radius: 12px;
+  background: linear-gradient(145deg, #171520, var(--card));
+  box-shadow: 0 4px 16px rgb(0 0 0 / .38), 0 0 14px rgb(123 57 223 / .12);
+  animation: tool-float var(--float-time) ease-in-out var(--float-delay) infinite;
+}
+.floating-tool img { display: block; width: 58%; height: 58%; object-fit: contain; }
+.floating-tool:nth-child(even) { --float-side: -4px; --float-rise: -13px; }
+.tool-react { --x: 13%; --y: 20%; --float-time: 5.8s; --float-delay: -1.1s; }
+.tool-figma { --x: 76%; --y: 15%; --float-time: 6.6s; --float-delay: -3.7s; }
+.tool-typescript { --x: 2%; --y: 52%; --float-time: 4.8s; --float-delay: -.6s; }
+.tool-nodejs { --x: 87%; --y: 52%; --float-time: 6.1s; --float-delay: -2.4s; }
+.tool-mongodb { --x: 80%; --y: 80%; --float-time: 5.3s; --float-delay: -3.1s; }
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portrait-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tool-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(var(--float-side), var(--float-rise)); }
+}
+
+@media (max-width: 1000px) and (min-width: 731px) {
+  .portfolio-hero h1 { font-size: clamp(2.55rem, 4.75vw, 3.6rem); }
+  .hero-copy { padding-block: 21px; }
+  .hero-intro { padding-right: 18px; }
+}
+
+@media (max-width: 730px) {
+  .portfolio-hero { grid-template-columns: 1fr; gap: 12px; padding-block: 35px 9px; }
+  .hero-copy { padding: 0; }
+  .portfolio-hero h1 { font-size: clamp(2.35rem, 7.65vw, 3.9rem); }
+  .hero-role { margin-bottom: 10px; }
+  .hero-greeting { margin-bottom: 14px; }
+  .hero-intro { margin-top: 17px; }
+  .hero-actions { margin-top: 21px; }
+  .hero-socials { margin-top: 18px; }
+  .hero-visual { width: min(100%, 495px); margin-inline: auto; height: auto; aspect-ratio: 1.1; }
+  .portrait-stage { width: 69%; }
+  .portrait-light { opacity: .85; }
+  .floating-tool { width: 36px; height: 36px; border-radius: 9px; }
+  .tool-react { --x: 10%; --y: 23%; }
+  .tool-figma { --x: 78%; --y: 15%; }
+  .tool-typescript { --x: 1%; --y: 60%; }
+  .tool-nodejs { --x: 85%; --y: 47%; }
+  .tool-mongodb { --x: 80%; --y: 80%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-tools .floating-tool { --float-rise: -6px; --float-side: 1px; }
+  .hero-visual, .hero-copy { animation: none; }
+  .hero-actions .button:hover, .hero-socials a:hover, .hero-socials a:focus-visible { transform: none; }
+}
